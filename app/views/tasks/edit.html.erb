@@ -1,0 +1,12 @@
+<h1>Edit Task</h1>
+
+<%= simple_form_for @task do |f| %>
+  <%= f.input :title %>
+  <%= f.input :details %>
+  <%= f.input :completed %>
+  <%= f.submit class: 'btn btn-primary' %>
+<% end %>
+
+<%= link_to "Delete", task_path(@task),
+  data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+<%= link_to "Back to tasks", tasks_path, class: "btn btn-secondary" %>
